@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Ved Guru | Medical Professional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal-50: #f0fdfa;
+            --teal-100: #ccfbf1;
+            --teal-200: #99f6e4;
+            --teal-300: #5eead4;
+            --teal-400: #2dd4bf;
+            --teal-500: #14b8a6;
+            --teal-600: #0d9488;
+            --teal-700: #0f766e;
+            --teal-800: #115e59;
+            --teal-900: #134e4a;
+
+            --cream-50: #FFFDFB;
+            --cream-100: #FDF8F3;
+            --cream-200: #FAF3EB;
+            --cream-300: #F5EDE3;
+            --cream-400: #E8DFD3;
+
+            --charcoal: #1a1a1a;
+            --charcoal-light: #2d2d2d;
+            --gray-500: #6b7280;
+            --gray-400: #9ca3af;
+
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--charcoal);
+            line-height: 1.7;
+            background: var(--cream-100);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 3rem;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(253, 248, 243, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo span {
+            color: var(--teal-600);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--charcoal-light);
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--teal-500);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--teal-600);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--cream-100);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-shape {
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 60%;
+            height: 140%;
+            background: linear-gradient(135deg, var(--teal-50) 0%, var(--teal-100) 100%);
+            border-radius: 0 0 0 40%;
+            z-index: 0;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 8rem 3rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            animation: fadeInLeft 1s ease;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--teal-50);
+            border: 1px solid var(--teal-200);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            color: var(--teal-700);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--teal-500);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(3rem, 6vw, 4.5rem);
+            color: var(--charcoal);
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--teal-600);
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--gray-500);
+            margin-bottom: 0.75rem;
+            font-weight: 400;
+        }
+
+        .hero-reg {
+            display: inline-block;
+            font-size: 0.9rem;
+            color: var(--teal-700);
+            background: var(--teal-50);
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--teal-600);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(13, 148, 136, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--teal-700);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(13, 148, 136, 0.4);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: var(--charcoal);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: 1.5px solid var(--cream-400);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--teal-500);
+            color: var(--teal-600);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--teal-600);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInRight 1s ease;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.08);
+            max-width: 400px;
+            position: relative;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, var(--teal-300), var(--teal-500));
+            border-radius: 26px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .hero-card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--teal-500), var(--teal-600));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-card-icon svg {
+            width: 35px;
+            height: 35px;
+            color: var(--white);
+        }
+
+        .hero-card h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.75rem;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-card p {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-card-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .hero-card-contact a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--charcoal-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .hero-card-contact a:hover {
+            color: var(--teal-600);
+        }
+
+        .hero-card-contact svg {
+            width: 18px;
+            height: 18px;
+            color: var(--teal-500);
+        }
+
+        /* Sections Common */
+        section {
+            padding: 7rem 3rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--teal-600);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(2.25rem, 4vw, 3rem);
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            color: var(--gray-500);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .about-card {
+            background: var(--cream-100);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+        }
+
+        .about-card:hover {
+            background: var(--white);
+            border-color: var(--teal-200);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(13, 148, 136, 0.1);
+        }
+
+        .about-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--teal-100), var(--teal-200));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .about-card:hover .about-icon {
+            background: linear-gradient(135deg, var(--teal-500), var(--teal-600));
+        }
+
+        .about-icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--teal-600);
+            transition: color 0.3s ease;
+        }
+
+        .about-card:hover .about-icon svg {
+            color: var(--white);
+        }
+
+        .about-card h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.25rem;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .about-card p {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Education Section */
+        .education {
+            background: var(--cream-100);
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .education-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid var(--cream-300);
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
+            border-color: var(--teal-200);
+        }
+
+        .education-card.featured {
+            grid-column: span 2;
+            background: linear-gradient(135deg, var(--teal-600) 0%, var(--teal-700) 100%);
+            border: none;
+        }
+
+        .education-card.featured * {
+            color: var(--white);
+        }
+
+        .education-card.featured .education-year {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+        }
+
+        .education-card.featured .education-highlight {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+        }
+
+        .education-year {
+            display: inline-block;
+            background: var(--teal-50);
+            color: var(--teal-700);
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .education-card h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            color: var(--charcoal);
+            margin-bottom: 0.35rem;
+        }
+
+        .education-card h4 {
+            font-size: 0.95rem;
+            color: var(--teal-600);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .education-card.featured h4 {
+            color: var(--teal-200);
+        }
+
+        .education-card p {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            margin-bottom: 1rem;
+        }
+
+        .education-highlight {
+            display: inline-block;
+            background: var(--teal-50);
+            color: var(--teal-700);
+            padding: 0.35rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Achievements Section */
+        .achievements {
+            background: var(--white);
+        }
+
+        .achievement-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            background: var(--cream-100);
+            padding: 0.5rem;
+            border-radius: 50px;
+            max-width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--gray-500);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tab-btn:hover {
+            color: var(--teal-600);
+        }
+
+        .tab-btn.active {
+            background: var(--white);
+            color: var(--teal-600);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .achievement-content {
+            display: none;
+        }
+
+        .achievement-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .achievement-card {
+            background: var(--cream-100);
+            padding: 1.75rem;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .achievement-card:hover {
+            background: var(--cream-50);
+            border-color: var(--teal-200);
+            transform: translateY(-3px);
+        }
+
+        .achievement-card h4 {
+            color: var(--teal-600);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .achievement-card p {
+            color: var(--charcoal-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .achievement-card .highlight {
+            color: var(--teal-700);
+            font-weight: 600;
+        }
+
+        /* PG Exams Section */
+        .pg-exams {
+            background: linear-gradient(135deg, var(--teal-600) 0%, var(--teal-800) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pg-exams::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .pg-exams .section-label {
+            color: var(--teal-200);
+        }
+
+        .pg-exams .section-title {
+            color: var(--white);
+        }
+
+        .pg-exams .section-subtitle {
+            color: var(--teal-100);
+        }
+
+        .exam-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .exam-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .exam-card h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.35rem;
+            color: var(--charcoal);
+            margin-bottom: 0.25rem;
+        }
+
+        .exam-card .exam-date {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .exam-rank {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--teal-600);
+            line-height: 1;
+        }
+
+        .exam-label {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .exam-percentile {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--teal-500), var(--teal-600));
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--cream-100);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info-section h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2rem;
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+        }
+
+        .contact-info-section p {
+            color: var(--gray-500);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--white);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid var(--cream-300);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover .contact-icon {
+            background: var(--teal-500);
+            border-color: var(--teal-500);
+        }
+
+        .contact-icon svg {
+            width: 22px;
+            height: 22px;
+            color: var(--teal-600);
+            transition: color 0.3s ease;
+        }
+
+        .contact-item:hover .contact-icon svg {
+            color: var(--white);
+        }
+
+        .contact-text h4 {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.15rem;
+        }
+
+        .contact-text p {
+            font-size: 1rem;
+            color: var(--charcoal);
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .contact-card-section {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+        }
+
+        .qualifications-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .qual-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .qual-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--teal-50);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .qual-icon svg {
+            width: 20px;
+            height: 20px;
+            color: var(--teal-600);
+        }
+
+        .qual-text h5 {
+            font-size: 0.95rem;
+            color: var(--charcoal);
+            margin-bottom: 0.15rem;
+        }
+
+        .qual-text p {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--gray-400);
+            padding: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .footer-logo span {
+            color: var(--teal-400);
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-bg-shape {
+                width: 100%;
+                height: 50%;
+                top: auto;
+                bottom: 0;
+                right: 0;
+                border-radius: 40% 40% 0 0;
+            }
+
+            .about-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .education-card.featured {
+                grid-column: span 1;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .qualifications-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .hero-container {
+                padding: 7rem 1.5rem 3rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .stat-item {
+                text-align: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-tabs {
+                border-radius: 16px;
+                padding: 0.5rem;
+            }
+
+            .tab-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">Dr. <span>Ved</span> Guru</a>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-shape"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    Available for Opportunities
+                </div>
+                <h1>Hello, I'm <span>Dr. Ved Guru</span></h1>
+                <p class="hero-subtitle">Medical Professional dedicated to excellence in healthcare and patient well-being.</p>
+                <span class="hero-reg">MCI Registration: G-89163</span>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        Get In Touch
+                    </a>
+                    <a href="#education" class="btn-secondary">
+                        View Credentials
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">97.73%</div>
+                        <div class="stat-label">NEET PG Percentile</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">66.65%</div>
+                        <div class="stat-label">MBBS Aggregate</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">6+</div>
+                        <div class="stat-label">Years of Training</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <h3>M.B.B.S.</h3>
+                    <p>SMT. B. K. Shah Medical College, Vadodara, Gujarat (2018-2024)</p>
+                    <div class="hero-card-contact">
+                        <a href="mailto:vedguru36@gmail.com">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            vedguru36@gmail.com
+                        </a>
+                        <a href="tel:+916355133758">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            +91 6355133758
+                        </a>
+                        <a href="#contact">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            Jabalpur, M.P., India
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">About Me</span>
+                <h2 class="section-title">Professional Overview</h2>
+                <p class="section-subtitle">A dedicated medical professional with comprehensive training in clinical medicine and a passion for evidence-based practice.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card fade-in">
+                    <div class="about-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <h3>Medical Education</h3>
+                    <p>M.B.B.S. from SMT. B.K. Shah Medical College with 66.65% aggregate across all professional exams.</p>
+                </div>
+                <div class="about-card fade-in">
+                    <div class="about-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3>BLS Certified</h3>
+                    <p>Certified in Basic Life Support (CPR & AED) by the American Heart Association.</p>
+                </div>
+                <div class="about-card fade-in">
+                    <div class="about-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                    </div>
+                    <h3>Research Experience</h3>
+                    <p>Multiple EBM research projects on mortality patterns, surgical infections, and premature birth etiologies.</p>
+                </div>
+                <div class="about-card fade-in">
+                    <div class="about-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <h3>Clinical Training</h3>
+                    <p>Comprehensive internship rotations including community health, rural and urban health training centers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="education" id="education">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Academic Journey</span>
+                <h2 class="section-title">Education & Qualifications</h2>
+                <p class="section-subtitle">A strong academic foundation combined with practical clinical experience.</p>
+            </div>
+            <div class="education-grid">
+                <div class="education-card featured fade-in">
+                    <span class="education-year">2018 - 2024</span>
+                    <h3>Bachelor of Medicine, Bachelor of Surgery (M.B.B.S.)</h3>
+                    <h4>SMT. B. K. Shah Medical College, Vadodara, Gujarat</h4>
+                    <p>Comprehensive 5.5-year medical program including clinical rotations in all major departments. Completed internship postings at Community Health Center Bodeli, RHTC Bhadarpur, and UHTC Kishanwadi. Consistent academic performance with strong emphasis on Evidence-Based Medicine.</p>
+                    <span class="education-highlight">66.65% Aggregate (1633/2450)</span>
+                </div>
+                <div class="education-card fade-in">
+                    <span class="education-year">2017 - 2018</span>
+                    <h3>Senior Secondary (12th Grade)</h3>
+                    <h4>Bansal Public School, Kota, Rajasthan</h4>
+                    <p>Science stream with Physics, Chemistry, and Biology. Prepared rigorously for medical entrance examinations.</p>
+                    <span class="education-highlight">83.2% | NEET 90.97%ile</span>
+                </div>
+                <div class="education-card fade-in">
+                    <span class="education-year">2015 - 2016</span>
+                    <h3>Secondary (10th Grade)</h3>
+                    <h4>Bansal Public School, Kota, Rajasthan</h4>
+                    <p>Strong academic performance. Participated in Rashtriya Vigyan Natak Utsav demonstrating interest in science communication.</p>
+                    <span class="education-highlight">9.4 CGPA</span>
+                </div>
+                <div class="education-card fade-in">
+                    <span class="education-year">2014 - 2015</span>
+                    <h3>9th Grade</h3>
+                    <h4>Bansal Public School, Kota, Rajasthan</h4>
+                    <p>Multiple academic achievements in national and international olympiads. Active member of school cricket and table tennis teams.</p>
+                    <span class="education-highlight">NSTSE Gold Medal | IMO Cleared</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements" id="achievements">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Milestones</span>
+                <h2 class="section-title">Achievements & Certifications</h2>
+                <p class="section-subtitle">A record of academic excellence, research contributions, and professional development.</p>
+            </div>
+            <div class="achievement-tabs fade-in">
+                <button class="tab-btn active" onclick="showTab('schooling')">Schooling</button>
+                <button class="tab-btn" onclick="showTab('year1')">1st Year</button>
+                <button class="tab-btn" onclick="showTab('year2')">2nd Year</button>
+                <button class="tab-btn" onclick="showTab('year3')">3rd Year</button>
+                <button class="tab-btn" onclick="showTab('year4')">4th Year</button>
+                <button class="tab-btn" onclick="showTab('internship')">Internship</button>
+            </div>
+
+            <div id="schooling" class="achievement-content active">
+                <div class="achievement-grid">
+                    <div class="achievement-card">
+                        <h4>Academic Excellence</h4>
+                        <p><span class="highlight">NSTSE Level 1 Gold Medal</span> with National Rank 2991</p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>International Olympiad</h4>
+                        <p>IMO Round 1 Cleared - International Rank <span class="highlight">4171</span>, Zonal Rank 289</p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>UNSW Global Australia</h4>
+                        <p>Cleared International Assessments in <span class="highlight">Mathematics, Science & English</span></p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Extra-Curricular</h4>
+                        <p>School <span class="highlight">Cricket & Table Tennis</span> Team Member, Mimicry Competition Merit</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="year1" class="achievement-content">
+                <div class="achievement-grid">
+                    <div class="achievement-card">
+                        <h4>Academic Achievement</h4>
+                        <p><span class="highlight">3rd Position</span> in Poster Presentation of Brachial Plexus (Anatomy)</p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Workshop</h4>
+                        <p>Attended <span class="highlight">Global Health and Advocacy Workshop</span> at National General Assembly, Chandigarh</p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Evidence Based Medicine</h4>
+                        <p>Completed <span class="highlight">16 Hours</span> of Evidence Based Medicine Module</p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Leadership</h4>
+                        <p><span class="highlight">College Student Council Member</span> & Annual Fest Organizing Team Member</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="year2" class="achievement-content">
+                <div class="achievement-grid">
+                    <div class="achievement-card">
+                        <h4>Virtual Conference</h4>
+                        <p>Attended India's First Virtual Medical Conference <span class="highlight">"Web MedQuest"</span></p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Multiple Workshops</h4>
+                        <p>Communication Skills, Diabetes Care, Research Methodology, <span class="highlight">AI in Healthcare</span></p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Research Project</h4>
+                        <p>Team research on <span class="highlight">"Mortality Patterns in Snake-bite Cases"</span> at Dhiraj General Hospital</p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Evidence Based Medicine</h4>
+                        <p>Completed <span class="highlight">16 Hours</span> of Evidence Based Medicine Module</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="year3" class="achievement-content">
+                <div class="achievement-grid">
+                    <div class="achievement-card">
+                        <h4>Research Project</h4>
+                        <p>Study on <span class="highlight">"Etiological Factors for Premature Babies"</span> at Dhiraj General Hospital</p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Online Certification</h4>
+                        <p>Completed <span class="highlight">"Schizophrenia"</span> course by Yale University through Coursera</p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Sports Achievement</h4>
+                        <p><span class="highlight">2nd Position</span> in Table Tennis & Cricket Team Member</p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Evidence Based Medicine</h4>
+                        <p>Completed <span class="highlight">16 Hours</span> of Evidence Based Medicine Module</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="year4" class="achievement-content">
+                <div class="achievement-grid">
+                    <div class="achievement-card">
+                        <h4>Practical Training</h4>
+                        <p>Attended <span class="highlight">Suturing Workshop</span> organized by Dept. of Surgery</p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Research Project</h4>
+                        <p>Incidence Study of <span class="highlight">Surgical Site Infections & Orthopedic Implant Infections</span></p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Poster Presentation</h4>
+                        <p><span class="highlight">Circle of Willis</span> and Symptomatic Localization of Brain Stroke</p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Evidence Based Medicine</h4>
+                        <p>Completed <span class="highlight">16 Hours</span> of Evidence Based Medicine Module</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="internship" class="achievement-content">
+                <div class="achievement-grid">
+                    <div class="achievement-card">
+                        <h4>Clinical Rotations</h4>
+                        <p>Completed rotations in <span class="highlight">all major departments</span> as per ICC requirements</p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Community Health</h4>
+                        <p><span class="highlight">30-day posting</span> at Community Health Center, Bodeli</p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Rural & Urban Health</h4>
+                        <p>Training at <span class="highlight">RHTC Bhadarpur</span> & <span class="highlight">UHTC Kishanwadi</span></p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Academic Excellence</h4>
+                        <p><span class="highlight">3rd Position</span> in Rheumatology Quiz by Dept. of Medicine</p>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>Life Support Certification</h4>
+                        <p><span class="highlight">BLS Certified (CPR & AED)</span> by American Heart Association</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PG Exams Section -->
+    <section class="pg-exams" id="pg-exams">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Competitive Excellence</span>
+                <h2 class="section-title">Post Graduation Entrance</h2>
+                <p class="section-subtitle">Outstanding performance in India's most competitive medical entrance examinations.</p>
+            </div>
+            <div class="exam-cards">
+                <div class="exam-card fade-in">
+                    <h3>INI-CET</h3>
+                    <p class="exam-date">May 2025</p>
+                    <div class="exam-rank">3219</div>
+                    <p class="exam-label">All India Rank</p>
+                    <span class="exam-percentile">96.45 Percentile</span>
+                </div>
+                <div class="exam-card fade-in">
+                    <h3>NEET PG</h3>
+                    <p class="exam-date">August 2025</p>
+                    <div class="exam-rank">5496</div>
+                    <p class="exam-label">All India Rank</p>
+                    <span class="exam-percentile">97.73 Percentile</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info-section fade-in">
+                    <span class="section-label">Get In Touch</span>
+                    <h3>Let's Connect</h3>
+                    <p>I'm always open to discussing new opportunities, collaborations, or simply connecting with fellow medical professionals.</p>
+                    <div class="contact-details">
+                        <a href="mailto:vedguru36@gmail.com" class="contact-item">
+                            <div class="contact-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>vedguru36@gmail.com</p>
+                            </div>
+                        </a>
+                        <a href="tel:+916355133758" class="contact-item">
+                            <div class="contact-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Phone</h4>
+                                <p>+91 6355133758</p>
+                            </div>
+                        </a>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Location</h4>
+                                <p>Jabalpur, Madhya Pradesh, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-card-section fade-in">
+                    <span class="section-label">Qualifications</span>
+                    <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.75rem; margin: 0.75rem 0 2rem; color: var(--charcoal);">Professional Credentials</h3>
+                    <div class="qualifications-list">
+                        <div class="qual-item">
+                            <div class="qual-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                                </svg>
+                            </div>
+                            <div class="qual-text">
+                                <h5>M.B.B.S.</h5>
+                                <p>SBKS MI & RC, Vadodara</p>
+                            </div>
+                        </div>
+                        <div class="qual-item">
+                            <div class="qual-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+                                </svg>
+                            </div>
+                            <div class="qual-text">
+                                <h5>MCI Registration</h5>
+                                <p>G-89163</p>
+                            </div>
+                        </div>
+                        <div class="qual-item">
+                            <div class="qual-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                </svg>
+                            </div>
+                            <div class="qual-text">
+                                <h5>BLS Certified</h5>
+                                <p>American Heart Association</p>
+                            </div>
+                        </div>
+                        <div class="qual-item">
+                            <div class="qual-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                                </svg>
+                            </div>
+                            <div class="qual-text">
+                                <h5>Research Experience</h5>
+                                <p>4 EBM Research Projects</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Dr. <span>Ved</span> Guru</div>
+            <p>&copy; 2025 All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Tab functionality
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.achievement-content').forEach(content => content.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
